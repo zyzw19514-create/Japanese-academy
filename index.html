@@ -332,7 +332,7 @@ function showCard(id){
   if(!window.qrcode){notify("تعذر تحميل مولد QR. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.");return}
   var q=qrcode(0,"M");q.addData(linkOf(s));q.make();
   var o=document.createElement("div");o.id="ov";
-  o.innerHTML='<div class="ovw"><div class="pcard"><div class="pt"><img src="'+document.querySelector(".logo").src+'" alt=""></div><div class="pb">'+av(s,"ph")+'<h3>'+esc(s.name)+'</h3><div class="pc" dir="ltr">'+esc(s.code)+'</div><img class="pq" src="'+q.createDataURL(5,2)+'" alt="QR '+esc(s.code)+'"><div class="pm">'+beltCell(+s.belt)+'</div><div class="pm">اشتراك '+pl(s)+' حصة، التمرين: '+tdTxt()+'</div>'+(s.tok&&FBMODE?'<div class="pm">امسح الكود لعرض بياناتك</div>':'')+'</div></div><div class="ovb">'+xb(s)+'<button class="btn" data-pc="1">طباعة البطاقة</button><button class="btn sec" data-close="1">إغلاق</button></div></div>';
+  o.innerHTML='<div class="ovw"><div class="pcard"><div class="pt"><img src="'+document.querySelector(".logo").src+'" alt=""></div><div class="pb">'+av(s,"ph")+'<h3>'+esc(s.name)+'</h3><div class="pc" dir="ltr">'+esc(s.code)+'</div><img class="pq" src="'+q.createDataURL(5,2)+'" alt="QR '+esc(s.code)+'"><div class="pm">'+beltCell(+s.belt)+'</div>'+(s.tok&&FBMODE?'<div class="pm">امسح الكود لعرض بياناتك</div>':'')+'</div></div><div class="ovb">'+xb(s)+'<button class="btn" data-pc="1">طباعة البطاقة</button><button class="btn sec" data-close="1">إغلاق</button></div></div>';
   document.body.appendChild(o);
 }
 var attDate=today(),msg=null,stream=null,raf=0,last="",lastT=0,cv=document.createElement("canvas");
